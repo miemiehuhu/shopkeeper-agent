@@ -59,9 +59,7 @@ class ValueESRepository:
                 batch_operations.append(asdict(value_info))
             await self.client.bulk(operations=batch_operations)
 
-    async def search(
-        self, keyword: str, score_threshold: float = 0.6, limit: int = 20
-    ) -> list[ValueInfo]:
+    async def search(self, keyword: str, score_threshold: float = 0.6, limit: int = 20) -> list[ValueInfo]:
         """按关键词全文检索字段取值，并还原为 ValueInfo 实体"""
 
         resp = await self.client.search(

@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from dotenv import load_dotenv
 from omegaconf import OmegaConf
 
 
@@ -85,7 +86,13 @@ class AppConfig:
 
 # 从当前文件 app/conf/app_config.py 出发，回到项目根目录
 # 再定位到 conf/app_config.yaml 这个配置文件
-config_file = Path(__file__).parents[2] / 'conf' / 'app_config.yaml'
+# 当前文件位于 app/conf/app_config.py
+project_root = Path(__file__).resolve().parents[2]
+
+# 将 .env 中的值加载到当前进程的环境变量
+load_dotenv(project_root / ".env")
+
+config_file = project_root / "conf" / "app_config.yaml"
 
 # 读取 YAML 配置内容
 context = OmegaConf.load(config_file)

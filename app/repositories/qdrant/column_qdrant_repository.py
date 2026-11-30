@@ -50,9 +50,7 @@ class ColumnQdrantRepository:
                 collection_name=self.collection_name, points=points[i : i + batch_size]
             )
 
-    async def search(
-        self, embedding: list[float], score_threshold: float = 0.6, limit: int = 20
-    ) -> list[ColumnInfo]:
+    async def search(self, embedding: list[float], score_threshold: float = 0.6, limit: int = 20) -> list[ColumnInfo]:
         """按向量相似度检索字段元数据，并还原为 ColumnInfo 实体"""
         result = await self.client.query_points(
             collection_name=self.collection_name,

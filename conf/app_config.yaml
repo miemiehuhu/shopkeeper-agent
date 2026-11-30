@@ -39,6 +39,7 @@ es:
   index_name: data_agent
 
 llm:
-  model_name: gpt-5.2-codex
-  api_key: <api_key>
-  base_url: https://api.openai-proxy.org/v1
+  model_name: gpt-6.1-sol
+  # 从本地 .env 读取，避免把真实密钥写进仓库
+  api_key: ${oc.env:LLM_API_KEY}
+  base_url: https://ezaiclub.com/v1

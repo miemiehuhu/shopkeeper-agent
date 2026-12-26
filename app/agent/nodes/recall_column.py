@@ -40,8 +40,8 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
         )
         # 提示词要求模型只输出 JSON 数组，解析后 result 就是 list[str]
         output_parser = JsonOutputParser()
-        # LCEL 管道：填充提示词 -> 调用模型 -> 解析 JSON
-        chain = prompt | llm | output_parser
+        # LCEL 管道：填充提示词 -> 调用模型 -> 解析 JSON（增加重试以应对接口偶发空响应）
+        chain = (prompt | llm | output_parser).with_retry(stop_after_attempt=3)
 
         result = await chain.ainvoke({"query": query})
 

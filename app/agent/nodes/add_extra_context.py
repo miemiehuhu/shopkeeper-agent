@@ -11,7 +11,7 @@ from app.repositories.mysql.dw import dw_mysql_repository
 
 async def add_extra_context(state: DataAgentState, runtime: Runtime[DataAgentContext]):
     writer = runtime.stream_writer
-    step="添加额外上下文"
+    step="增加额外上下文"
     writer({"type": "progress", "step": step, "status": "running"})
 
     try:

@@ -3,7 +3,30 @@ from langgraph.runtime import Runtime
 
 from app.agent.state import DataAgentState
 from app.agent.context import DataAgentContext
+from app.core.log import logger
+from app.repositories.mysql.dw.dw_mysql_repository import DWMySQLRepository
 
 async def validate_sql(state: DataAgentState, runtime: Runtime[DataAgentContext]):
     writer = runtime.stream_writer
-    writer("校验 SQL")
+    step = "校验SQL"
+    writer({"type": "progress", "step": step, "status": "running"})
+
+    try:
+        sql = state["sql"]
+
+        dw_mysql_repository: DWMySQLRepository = runtime.context["dw_mysql_repository"]
+
+        try:
+            await dw_mysql_repository.validate(sql)
+            writer({"type": "progress", "step": step, "status": "success"})
+            logger.info("SQL语法正确")
+            return {"error": None}
+        except Exception as e:
+            logger.info(f"SQL语法错误:{str(e)}")
+            writer({"type": "progress", "step": step, "status": "error"})
+            return {"error": str(e)}
+
+    except Exception as e:
+        logger.error(f"{step} failed: {e}")
+        writer({"type": "progress", "step": step, "status": "error"})
+        raise

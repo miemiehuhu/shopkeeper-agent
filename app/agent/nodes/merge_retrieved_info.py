@@ -114,5 +114,5 @@ async def merge_retrieved_info(state: DataAgentState, runtime: Runtime[DataAgent
 
     except Exception as e:
         logger.error(f"{step} failed: {e}")
-        writer({"type": "error", "step": step, "error": e})
+        writer({"type": "progress", "step": step, "status": "error"})
         raise

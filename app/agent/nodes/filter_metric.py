@@ -21,10 +21,10 @@ async def filter_metric(state: DataAgentState, runtime: Runtime[DataAgentContext
 
         prompt = PromptTemplate(
             template=load_prompt("filter_metric_info"),
-            input_variables=["qurey", "metric_infos"]
+            input_variables=["query", "metric_infos"]
         )
         output_parser = JsonOutputParser()
-        chain = prompt | llm | output_parser
+        chain = (prompt | llm | output_parser).with_retry(stop_after_attempt=3)
 
         result = await chain.ainvoke(
             {

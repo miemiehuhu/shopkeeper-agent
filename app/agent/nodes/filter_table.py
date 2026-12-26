@@ -1,7 +1,4 @@
 # 过滤表信息
-from idlelib import query
-from unittest import result
-
 import yaml
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import PromptTemplate
@@ -27,7 +24,7 @@ async def filter_table(state: DataAgentState, runtime: Runtime[DataAgentContext]
             input_variables=["query", "table_infos"]
         )
         output_parser = JsonOutputParser()
-        chain = prompt | llm | output_parser
+        chain = (prompt | llm | output_parser).with_retry(stop_after_attempt=3)
 
         result = await chain.ainvoke(
             {

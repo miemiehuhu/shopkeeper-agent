@@ -101,7 +101,7 @@ if __name__ == "__main__":
                 meta_mysql_repository = MetaMySQLRepository(meta_session)
                 dw_mysql_repository = DWMySQLRepository(dw_session)
 
-                state = DataAgentState(query="统计华北地区的销售总额", error=None)
+                state = DataAgentState(query="统计华北地区的销售总额")
 
                 context = DataAgentContext(
                     embedding_client=embedding_client_manager.client,
@@ -126,6 +126,7 @@ if __name__ == "__main__":
                     print(chunk)
         finally:
             await meta_mysql_client_manager.close()
+            await dw_mysql_client_manager.close()
             await qdrant_client_manager.close()
             await es_client_manager.close()
 
